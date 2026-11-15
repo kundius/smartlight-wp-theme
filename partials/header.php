@@ -143,23 +143,25 @@ $menu = [
 	]
 ];
 
-function fn($array, $parent, $previous) {
-	$new = [];
-	foreach ($array as $row) {
-		if (!empty($row['children'])) {
-			$new = array_merge($new, fn($row['children'], $row['key'], $parent));
-		}
-		if (!$new[$parent]) {
+if (!function_exists('smartlight_flatten_menu')) {
+	function smartlight_flatten_menu($array, $parent, $previous) {
+		$new = [];
+		if (!isset($new[$parent])) {
 			$new[$parent] = [
 				'items' => [],
 				'previous' => $previous
 			];
 		}
-		$new[$parent]['items'][] = array_merge($row, ['hasChildren' => !empty($row['children'])]);
-	};
-	return $new;
-};
-$flatMenu = fn($menu, 'root', null);
+		foreach ($array as $row) {
+			if (!empty($row['children'])) {
+				$new = array_merge($new, smartlight_flatten_menu($row['children'], $row['key'], $parent));
+			}
+			$new[$parent]['items'][] = array_merge($row, ['hasChildren' => !empty($row['children'])]);
+		}
+		return $new;
+	}
+}
+$flatMenu = smartlight_flatten_menu($menu, 'root', null);
 ?>
 <div class="header js-header">
 	<div class="header__inner">
