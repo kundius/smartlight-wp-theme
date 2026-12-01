@@ -142,6 +142,8 @@
 
         <link rel="stylesheet" href="https://cdn.envybox.io/widget/cbk.css">
         <script type="text/javascript" src="https://cdn.envybox.io/widget/cbk.js?cbk_code=efcf89e496f97eb110b196ddf77664a3" charset="UTF-8" async></script>
+
+        <script src="https://geckochat.ru/widget.js" async></script>
       </div>
       <div class="footer-minor__creator">
         <a href='http://domenart-studio.ru/' target='_blank'>
